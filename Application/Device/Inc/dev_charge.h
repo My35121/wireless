@@ -8,7 +8,7 @@ extern "C" {
 #include "main.h"
 #include "tim.h"
 
-#define FAN_COMPARE 700
+//#define FAN_COMPARE 700
 
 void Charge_Start(void);
 void Charge_Stop(void);

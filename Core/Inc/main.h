@@ -59,14 +59,10 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define KEY1_Pin GPIO_PIN_2
 #define KEY1_GPIO_Port GPIOA
-#define LED_W_Pin GPIO_PIN_3
-#define LED_W_GPIO_Port GPIOA
 #define LED_G_Pin GPIO_PIN_4
 #define LED_G_GPIO_Port GPIOA
 #define LED_B_Pin GPIO_PIN_5
 #define LED_B_GPIO_Port GPIOA
-#define INT_Pin GPIO_PIN_3
-#define INT_GPIO_Port GPIOB
 #define RFID_EN_Pin GPIO_PIN_9
 #define RFID_EN_GPIO_Port GPIOB
 

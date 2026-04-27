@@ -17,21 +17,18 @@ void Charge_Stop(void)
     HAL_TIMEx_PWMN_Stop(&htim1,  TIM_CHANNEL_1);
     HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_2);
     HAL_TIMEx_PWMN_Stop(&htim1,  TIM_CHANNEL_2);
-	//风扇停止
-	HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_4);   
+
 }
 
 void Charge_LED_ON(void)
 {
     // 充电指示灯打开
     HAL_GPIO_WritePin(LED_B_GPIO_Port, LED_B_Pin, GPIO_PIN_SET);
-    HAL_GPIO_WritePin(LED_W_GPIO_Port, LED_W_Pin, GPIO_PIN_SET);
 }
 
 void Charge_LED_OFF(void)
 {
     // 充电指示灯关闭
     HAL_GPIO_WritePin(LED_B_GPIO_Port, LED_B_Pin, GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(LED_W_GPIO_Port, LED_W_Pin, GPIO_PIN_RESET);
 }
 

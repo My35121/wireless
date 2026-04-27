@@ -129,11 +129,7 @@ void Charge_PWM()
 	if(PWM_Config.is_start == 0)
 	{
 		Charge_Start();
-		PWM_Config.is_start = 1;
-		
-		//风扇开转
-	    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, FAN_COMPARE);   
-		HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);    
+		PWM_Config.is_start = 1; 
 	}
 	//检测到接收端后延时一段时间
 	osDelay(PWM_Config.exit_charging_time);
