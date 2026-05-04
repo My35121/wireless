@@ -23,14 +23,25 @@ THRESHOLD_t Threshold =
     .found_counter = 0,
 };
 
+//上车时工作探查PWM，默认100ms开1ms
 PWM_Config_t PWM_Config =
 {
     .is_start = 0,			//pwm探测开始标志位
     .start_count = 0,		//开始计数
     .off_count = 0,			//关闭计数
-	.start_period = 1,		//设定开启周期	ms
+	.start_period = 1,		//设定开启周期	/ms
 	.off_period = 100,		//总周期		ms
 	.exit_charging_time = 500,		//无线充离开后退出计时
+};
+
+//硬件调试时PWM输出
+PWM_Config_t Test_PWM_Config =
+{
+    .is_start = 0,			//pwm探测开始标志位
+    .start_count = 0,		//开始计数
+    .off_count = 0,			//关闭计数
+	.start_period = 1,		//设定开启周期	/PWM波个数
+	.off_period = 100,		//总周期			/PWM波个数
 };
 
 Detect_t Detect = 
@@ -101,7 +112,7 @@ void Detect_proccess()
 //所在主任务不能阻塞，或者放在中断中
 void Detect_PWM()
 {
-    if (PWM_Config.start_count >= 5 && PWM_Config.is_start == PWM_Config.start_period )
+    if (PWM_Config.start_count >= PWM_Config.start_period && PWM_Config.is_start == 1 )
     {
         PWM_Config.is_start = 0;
         PWM_Config.start_count = 0;
@@ -121,6 +132,33 @@ void Detect_PWM()
     if (PWM_Config.is_start == 0)
     {
         PWM_Config.off_count++;
+    }
+}
+
+
+/*此函数放置于stm32f1xx_it.c*/
+void Test_Detect_PWM()
+{
+    if (Test_PWM_Config.start_count >= Test_PWM_Config.start_period && Test_PWM_Config.is_start == 1 )
+    {
+        Test_PWM_Config.is_start = 0;
+        Test_PWM_Config.start_count = 0;
+        Charge_Stop();
+    }
+    if (Test_PWM_Config.is_start == 1)
+    {
+        Test_PWM_Config.start_count++;
+    }
+	
+    if (Test_PWM_Config.is_start == 0 && Test_PWM_Config.off_count >= Test_PWM_Config.off_period - Test_PWM_Config.start_period )
+    {
+        Test_PWM_Config.is_start = 1;
+        Charge_Start();
+        Test_PWM_Config.off_count = 0;
+    }
+    if (Test_PWM_Config.is_start == 0)
+    {
+        Test_PWM_Config.off_count++;
     }
 }
 

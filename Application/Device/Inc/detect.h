@@ -52,4 +52,5 @@ void Current_Base_Detect(void);
 void Detect_proccess(void);
 void Detect_PWM(void);
 void Charge_PWM(void);
+void Test_Detect_PWM(void);
 #endif
