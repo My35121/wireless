@@ -21,11 +21,16 @@ void Charge_Stop(void)
 	HAL_TIM_PWM_Stop(&htim1, TIM_CHANNEL_4);   
 }
 
+
+int led_count = 0;
+
 void Charge_LED_ON(void)
 {
     // 充电指示灯打开
     HAL_GPIO_WritePin(LED_B_GPIO_Port, LED_B_Pin, GPIO_PIN_SET);
     HAL_GPIO_WritePin(LED_W_GPIO_Port, LED_W_Pin, GPIO_PIN_SET);
+	
+	led_count ++;
 }
 
 void Charge_LED_OFF(void)
@@ -33,5 +38,7 @@ void Charge_LED_OFF(void)
     // 充电指示灯关闭
     HAL_GPIO_WritePin(LED_B_GPIO_Port, LED_B_Pin, GPIO_PIN_RESET);
     HAL_GPIO_WritePin(LED_W_GPIO_Port, LED_W_Pin, GPIO_PIN_RESET);
+	
+	led_count = 0;
 }
 

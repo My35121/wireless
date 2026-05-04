@@ -55,11 +55,11 @@ void MX_GPIO_Init(void)
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(RFID_EN_GPIO_Port, RFID_EN_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pin : KEY1_Pin */
-  GPIO_InitStruct.Pin = KEY1_Pin;
+  /*Configure GPIO pin : key1_Pin */
+  GPIO_InitStruct.Pin = key1_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(KEY1_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(key1_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : LED_W_Pin LED_G_Pin LED_B_Pin */
   GPIO_InitStruct.Pin = LED_W_Pin|LED_G_Pin|LED_B_Pin;

@@ -138,3 +138,4 @@ void Charge_PWM()
 	//检测到接收端后延时一段时间
 	osDelay(PWM_Config.exit_charging_time);
 }
+

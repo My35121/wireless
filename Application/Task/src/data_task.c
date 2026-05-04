@@ -37,7 +37,7 @@ void StartDataProcessTask(void *argument)
 						Detect.base_current基准空载电流*/
 		WL_UART_printf("%.3f,%.3f,%.3f,%.3f\n",filter.filter_charge_i,(float)adc_data.adc_list_record[0],Detect.base_current,Detect.status);
 	    #endif
-			Detect_PWM();
+//			Detect_PWM();
 
 		osDelay(1);
     }

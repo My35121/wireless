@@ -12,53 +12,34 @@
 
 #include "control_task.h"
 #include "detect.h"
+#include "KEY_Task.h"
 
+extern int led_count;
 
 void StartControlTask(void *argument)
 {   
 	HAL_TIM_Base_Start_IT(&htim3);
+	
+	Charge_LED_OFF();
+	
     Current_Base_Detect();
     /* Infinite loop */
     for(;;)
     {
         //状态机判断主程序
-		Detect_proccess();
-
+//		Detect_proccess();
 		
         if(Detect.Init_Flag)
         {
 			//正常进入程序且初始化采集电流成功，绿灯亮
             HAL_GPIO_WritePin(LED_G_GPIO_Port, LED_G_Pin, GPIO_PIN_SET);
-
-            //检测状态机（外显指示灯）
-            switch (Detect.status)
-            {
-            case NOTHING_FOUND:
-            {
-                Charge_LED_OFF();
-                break;
-            }
-            case ROBOT_FOUND:
-            {
-                break;
-            }
-            case RUBBISH_FOUND:
-            {
-				//绿灯暗
-                Charge_LED_OFF();
-				HAL_GPIO_WritePin(LED_G_GPIO_Port, LED_G_Pin, GPIO_PIN_RESET);
-                break;
-            }
-            case CHARGING:
-            {
-				//蓝灯亮
-                Charge_LED_ON();
-				
-                break;
-            }
-			default:
+			
+			Key_Scan_Task();
+			
+			if(led_count >= 1)
+				led_count ++;
+			if (led_count >= 200)
 				Charge_LED_OFF();
-            }
         }
         //否则再次采集
         else
